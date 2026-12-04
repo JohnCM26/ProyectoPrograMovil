@@ -1,3 +1,4 @@
+import '/auth/supabase_auth/auth_util.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -28,10 +29,10 @@ class _LoginWidgetState extends State<LoginWidget> {
     super.initState();
     _model = createModel(context, () => LoginModel());
 
-    _model.textController1 ??= TextEditingController();
+    _model.emailTextController ??= TextEditingController();
     _model.textFieldFocusNode1 ??= FocusNode();
 
-    _model.textController2 ??= TextEditingController();
+    _model.passwordTextController ??= TextEditingController();
     _model.textFieldFocusNode2 ??= FocusNode();
   }
 
@@ -129,7 +130,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         child: TextFormField(
-                          controller: _model.textController1,
+                          controller: _model.emailTextController,
                           focusNode: _model.textFieldFocusNode1,
                           autofocus: false,
                           enabled: true,
@@ -231,7 +232,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   ),
                           cursorColor: FlutterFlowTheme.of(context).primaryText,
                           enableInteractiveSelection: true,
-                          validator: _model.textController1Validator
+                          validator: _model.emailTextControllerValidator
                               .asValidator(context),
                         ),
                       ),
@@ -249,11 +250,11 @@ class _LoginWidgetState extends State<LoginWidget> {
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         child: TextFormField(
-                          controller: _model.textController2,
+                          controller: _model.passwordTextController,
                           focusNode: _model.textFieldFocusNode2,
                           autofocus: false,
                           enabled: true,
-                          obscureText: false,
+                          obscureText: !_model.passwordVisibility,
                           decoration: InputDecoration(
                             isDense: true,
                             labelText: 'Contraseña',
@@ -329,6 +330,26 @@ class _LoginWidgetState extends State<LoginWidget> {
                             filled: true,
                             fillColor: FlutterFlowTheme.of(context)
                                 .secondaryBackground,
+                            suffixIcon: InkWell(
+                              onTap: () async {
+                                await ffTogglePasswordVisibility(
+                                  _model.textFieldFocusNode2,
+                                  _model.passwordTextController,
+                                  () => safeSetState(() =>
+                                      _model.passwordVisibility =
+                                          !_model.passwordVisibility),
+                                );
+                              },
+                              focusNode:
+                                  _model.textFieldPasswordVisibilityFocusNode2
+                                    ..skipTraversal = !(false),
+                              child: Icon(
+                                _model.passwordVisibility
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                                size: 22,
+                              ),
+                            ),
                           ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
@@ -353,7 +374,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                               (FFKeyboardType.visiblePassword).flutterValue,
                           cursorColor: FlutterFlowTheme.of(context).primaryText,
                           enableInteractiveSelection: true,
-                          validator: _model.textController2Validator
+                          validator: _model.passwordTextControllerValidator
                               .asValidator(context),
                         ),
                       ),
@@ -369,7 +390,19 @@ class _LoginWidgetState extends State<LoginWidget> {
                   children: [
                     FFButtonWidget(
                       onPressed: () async {
-                        context.pushNamed(HomePageWidget.routeName);
+                        GoRouter.of(context).prepareAuthEvent();
+
+                        final user = await authManager.signInWithEmail(
+                          context,
+                          _model.emailTextController.text,
+                          _model.passwordTextController.text,
+                        );
+                        if (user == null) {
+                          return;
+                        }
+
+                        context.goNamedAuth(
+                            HomePageWidget.routeName, context.mounted);
                       },
                       text: 'Iniciar Sesión',
                       options: FFButtonOptions(
