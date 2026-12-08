@@ -5,4 +5,7 @@ export '../supabase.dart';
 export 'row.dart';
 export 'table.dart';
 
-export 'tables/articulos.dart';
+export 'tables/categorias.dart';
+export 'tables/inventario.dart';
+export 'tables/productos.dart';
+export 'tables/users.dart';
