@@ -8,4 +8,6 @@ export 'table.dart';
 export 'tables/categorias.dart';
 export 'tables/inventario.dart';
 export 'tables/productos.dart';
+export 'tables/vista_categorias.dart';
+export 'tables/vista_productos.dart';
 export 'tables/users.dart';

@@ -22,4 +22,7 @@ class UsersRow extends SupabaseDataRow {
 
   DateTime? get createdAt => getField<DateTime>('created_at');
   set createdAt(DateTime? value) => setField<DateTime>('created_at', value);
+
+  String? get role => getField<String>('role');
+  set role(String? value) => setField<String>('role', value);
 }

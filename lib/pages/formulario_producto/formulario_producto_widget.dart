@@ -1,7 +1,9 @@
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/upload_data.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'formulario_producto_model.dart';
@@ -28,14 +30,14 @@ class _FormularioProductoWidgetState extends State<FormularioProductoWidget> {
     super.initState();
     _model = createModel(context, () => FormularioProductoModel());
 
-    _model.textController1 ??= TextEditingController();
-    _model.textFieldFocusNode1 ??= FocusNode();
+    _model.txtNombreTextController ??= TextEditingController();
+    _model.txtNombreFocusNode ??= FocusNode();
 
-    _model.textController2 ??= TextEditingController();
-    _model.textFieldFocusNode2 ??= FocusNode();
+    _model.txtPrecioTextController ??= TextEditingController();
+    _model.txtPrecioFocusNode ??= FocusNode();
 
-    _model.textController3 ??= TextEditingController();
-    _model.textFieldFocusNode3 ??= FocusNode();
+    _model.txtStockTextController ??= TextEditingController();
+    _model.txtStockFocusNode ??= FocusNode();
   }
 
   @override
@@ -106,8 +108,8 @@ class _FormularioProductoWidgetState extends State<FormularioProductoWidget> {
                 Container(
                   width: 200.0,
                   child: TextFormField(
-                    controller: _model.textController1,
-                    focusNode: _model.textFieldFocusNode1,
+                    controller: _model.txtNombreTextController,
+                    focusNode: _model.txtNombreFocusNode,
                     autofocus: false,
                     enabled: true,
                     obscureText: false,
@@ -200,15 +202,15 @@ class _FormularioProductoWidgetState extends State<FormularioProductoWidget> {
                         ),
                     cursorColor: FlutterFlowTheme.of(context).primaryText,
                     enableInteractiveSelection: true,
-                    validator:
-                        _model.textController1Validator.asValidator(context),
+                    validator: _model.txtNombreTextControllerValidator
+                        .asValidator(context),
                   ),
                 ),
                 Container(
                   width: 200.0,
                   child: TextFormField(
-                    controller: _model.textController2,
-                    focusNode: _model.textFieldFocusNode2,
+                    controller: _model.txtPrecioTextController,
+                    focusNode: _model.txtPrecioFocusNode,
                     autofocus: false,
                     enabled: true,
                     obscureText: false,
@@ -302,15 +304,15 @@ class _FormularioProductoWidgetState extends State<FormularioProductoWidget> {
                     keyboardType: (FFKeyboardType.number).flutterValue,
                     cursorColor: FlutterFlowTheme.of(context).primaryText,
                     enableInteractiveSelection: true,
-                    validator:
-                        _model.textController2Validator.asValidator(context),
+                    validator: _model.txtPrecioTextControllerValidator
+                        .asValidator(context),
                   ),
                 ),
                 Container(
                   width: 200.0,
                   child: TextFormField(
-                    controller: _model.textController3,
-                    focusNode: _model.textFieldFocusNode3,
+                    controller: _model.txtStockTextController,
+                    focusNode: _model.txtStockFocusNode,
                     autofocus: false,
                     enabled: true,
                     obscureText: false,
@@ -404,8 +406,8 @@ class _FormularioProductoWidgetState extends State<FormularioProductoWidget> {
                     keyboardType: (FFKeyboardType.number).flutterValue,
                     cursorColor: FlutterFlowTheme.of(context).primaryText,
                     enableInteractiveSelection: true,
-                    validator:
-                        _model.textController3Validator.asValidator(context),
+                    validator: _model.txtStockTextControllerValidator
+                        .asValidator(context),
                   ),
                 ),
                 Padding(
@@ -510,18 +512,68 @@ class _FormularioProductoWidgetState extends State<FormularioProductoWidget> {
                 ),
                 FFButtonWidget(
                   onPressed: () async {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          'Producto guardado correctamente',
-                          style: TextStyle(
-                            color: FlutterFlowTheme.of(context).primaryText,
-                          ),
-                        ),
-                        duration: Duration(milliseconds: 4000),
-                        backgroundColor: FlutterFlowTheme.of(context).secondary,
-                      ),
+                    final selectedMedia =
+                        await selectMediaWithSourceBottomSheet(
+                      context: context,
+                      storageFolderPath: 'productos/',
+                      allowPhoto: true,
                     );
+                    if (selectedMedia != null &&
+                        selectedMedia.every((m) =>
+                            validateFileFormat(m.storagePath, context))) {
+                      safeSetState(
+                          () => _model.isDataUploading_imagenSubida = true);
+                      var selectedUploadedFiles = <FFUploadedFile>[];
+
+                      var downloadUrls = <String>[];
+                      try {
+                        selectedUploadedFiles = selectedMedia
+                            .map((m) => FFUploadedFile(
+                                  name: m.storagePath.split('/').last,
+                                  bytes: m.bytes,
+                                  height: m.dimensions?.height,
+                                  width: m.dimensions?.width,
+                                  blurHash: m.blurHash,
+                                  originalFilename: m.originalFilename,
+                                ))
+                            .toList();
+
+                        downloadUrls = await uploadSupabaseStorageFiles(
+                          bucketName: 'imagenes_productos',
+                          selectedFiles: selectedMedia,
+                        );
+                      } finally {
+                        _model.isDataUploading_imagenSubida = false;
+                      }
+                      if (selectedUploadedFiles.length ==
+                              selectedMedia.length &&
+                          downloadUrls.length == selectedMedia.length) {
+                        safeSetState(() {
+                          _model.uploadedLocalFile_imagenSubida =
+                              selectedUploadedFiles.first;
+                          _model.uploadedFileUrl_imagenSubida =
+                              downloadUrls.first;
+                        });
+                      } else {
+                        safeSetState(() {});
+                        return;
+                      }
+                    }
+
+                    _model.insertarProducto = await ProductosTable().insert({
+                      'nombre': _model.txtNombreTextController.text,
+                      'precio':
+                          double.tryParse(_model.txtPrecioTextController.text),
+                      'imagen_url': _model.uploadedFileUrl_imagenSubida,
+                      'activo': true,
+                    });
+                    _model.insertarInventario = await InventarioTable().insert({
+                      'producto_id': _model.insertarProducto?.id,
+                      'cantidad':
+                          int.tryParse(_model.txtStockTextController.text),
+                    });
+
+                    safeSetState(() {});
                   },
                   text: 'Guardar producto',
                   options: FFButtonOptions(

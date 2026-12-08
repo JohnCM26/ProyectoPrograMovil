@@ -245,6 +245,10 @@ dynamic deserializeParam<T>(
             return InventarioRow(data);
           case ProductosRow:
             return ProductosRow(data);
+          case VistaCategoriasRow:
+            return VistaCategoriasRow(data);
+          case VistaProductosRow:
+            return VistaProductosRow(data);
           case UsersRow:
             return UsersRow(data);
           default:

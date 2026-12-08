@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' hide Provider;
 
 export 'database/database.dart';
+export 'storage/storage.dart';
 
 String _kSupabaseUrl = 'https://jhbqdgohhkfbeffsxyza.supabase.co';
 String _kSupabaseAnonKey = 'sb_publishable_ZUS6fKfQDC4Zk4d8fix11w_CJ3sVoWo';

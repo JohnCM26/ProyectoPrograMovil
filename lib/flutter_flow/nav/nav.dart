@@ -154,6 +154,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: DetallePedidoWidget.routeName,
           path: DetallePedidoWidget.routePath,
           builder: (context, params) => DetallePedidoWidget(),
+        ),
+        FFRoute(
+          name: HomePageAdminWidget.routeName,
+          path: HomePageAdminWidget.routePath,
+          builder: (context, params) => HomePageAdminWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
