@@ -14,6 +14,8 @@ class OpcionesEntregaModel extends FlutterFlowModel<OpcionesEntregaWidget> {
   FocusNode? txtDireccionFocusNode;
   TextEditingController? txtDireccionTextController;
   String? Function(BuildContext, String?)? txtDireccionTextControllerValidator;
+  // Stores action output result for [Custom Action - registrarPedido] action in Button widget.
+  int? pedidoGenerado;
 
   @override
   void initState(BuildContext context) {}

@@ -129,7 +129,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ConfirmacionPedidoWidget.routeName,
           path: ConfirmacionPedidoWidget.routePath,
-          builder: (context, params) => ConfirmacionPedidoWidget(),
+          builder: (context, params) => ConfirmacionPedidoWidget(
+            pedidoId: params.getParam(
+              'pedidoId',
+              ParamType.int,
+            ),
+          ),
         ),
         FFRoute(
           name: GestionProductosWidget.routeName,

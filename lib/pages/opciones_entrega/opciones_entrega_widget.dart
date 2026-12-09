@@ -2,6 +2,7 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -462,25 +463,37 @@ class _OpcionesEntregaWidgetState extends State<OpcionesEntregaWidget> {
                   ),
                 FFButtonWidget(
                   onPressed: () async {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          'Opción de entrega registrada correctamente',
-                          style: TextStyle(
-                            color: FlutterFlowTheme.of(context).primaryText,
-                          ),
-                        ),
-                        duration: Duration(milliseconds: 4000),
-                        backgroundColor: FlutterFlowTheme.of(context).secondary,
-                        action: SnackBarAction(
-                          label: '',
-                          onPressed: () async {
-                            context
-                                .pushNamed(ConfirmacionPedidoWidget.routeName);
-                          },
-                        ),
-                      ),
+                    _model.pedidoGenerado = await actions.registrarPedido(
+                      _model.tipoEntrega,
+                      _model.txtDireccionTextController.text,
                     );
+                    if (_model.pedidoGenerado! > 0) {
+                      context.pushNamed(
+                        ConfirmacionPedidoWidget.routeName,
+                        queryParameters: {
+                          'pedidoId': serializeParam(
+                            _model.pedidoGenerado,
+                            ParamType.int,
+                          ),
+                        }.withoutNulls,
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'No se pudo registrar el pedido. Verifica la opción de entrega, dirección e inventario.',
+                            style: TextStyle(
+                              color: FlutterFlowTheme.of(context).primaryText,
+                            ),
+                          ),
+                          duration: Duration(milliseconds: 4000),
+                          backgroundColor:
+                              FlutterFlowTheme.of(context).secondary,
+                        ),
+                      );
+                    }
+
+                    safeSetState(() {});
                   },
                   text: 'Continuar',
                   options: FFButtonOptions(
