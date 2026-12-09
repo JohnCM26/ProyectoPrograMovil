@@ -120,7 +120,7 @@ class _NotificacionesWidgetState extends State<NotificacionesWidget> {
                   ),
                 ),
                 FutureBuilder<List<NotificacionesRow>>(
-                  future: NotificacionesTable().querySingleRow(
+                  future: NotificacionesTable().queryRows(
                     queryFn: (q) => q
                         .eqOrNull(
                           'usuario_id',
@@ -146,17 +146,15 @@ class _NotificacionesWidgetState extends State<NotificacionesWidget> {
                     List<NotificacionesRow> listViewNotificacionesRowList =
                         snapshot.data!;
 
-                    final listViewNotificacionesRow =
-                        listViewNotificacionesRowList.isNotEmpty
-                            ? listViewNotificacionesRowList.first
-                            : null;
-
-                    return ListView(
+                    return ListView.builder(
                       padding: EdgeInsets.zero,
                       shrinkWrap: true,
                       scrollDirection: Axis.vertical,
-                      children: [
-                        Padding(
+                      itemCount: listViewNotificacionesRowList.length,
+                      itemBuilder: (context, listViewIndex) {
+                        final listViewNotificacionesRow =
+                            listViewNotificacionesRowList[listViewIndex];
+                        return Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
                               12.0, 12.0, 12.0, 12.0),
                           child: Container(
@@ -203,7 +201,7 @@ class _NotificacionesWidgetState extends State<NotificacionesWidget> {
                                     children: [
                                       Text(
                                         valueOrDefault<String>(
-                                          listViewNotificacionesRow?.titulo,
+                                          listViewNotificacionesRow.titulo,
                                           'Notificación',
                                         ),
                                         style: FlutterFlowTheme.of(context)
@@ -227,7 +225,7 @@ class _NotificacionesWidgetState extends State<NotificacionesWidget> {
                                       ),
                                       Text(
                                         valueOrDefault<String>(
-                                          listViewNotificacionesRow?.mensaje,
+                                          listViewNotificacionesRow.mensaje,
                                           'Sin información',
                                         ),
                                         maxLines: 2,
@@ -266,8 +264,8 @@ class _NotificacionesWidgetState extends State<NotificacionesWidget> {
                               ].divide(SizedBox(width: 12.0)),
                             ),
                           ),
-                        ),
-                      ],
+                        );
+                      },
                     );
                   },
                 ),

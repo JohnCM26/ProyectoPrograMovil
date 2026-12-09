@@ -5,6 +5,8 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -292,48 +294,65 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                     ],
                   ),
                 ),
-                Padding(
-                  padding:
-                      EdgeInsetsDirectional.fromSTEB(20.0, 8.0, 20.0, 24.0),
-                  child: FFButtonWidget(
-                    onPressed: () async {
-                      await CarritoTable().upsert({
-                        'usuario_id': currentUserUid,
-                        'producto_id': widget.productoInfo?.id,
-                        'cantidad': 1,
-                      }, onConflict: 'usuario_id,producto_id');
+                Align(
+                  alignment: AlignmentDirectional(0.0, 0.0),
+                  child: Container(
+                    width: 220.0,
+                    height: 36.0,
+                    child: custom_widgets.IndicadorStock(
+                      width: 220.0,
+                      height: 36.0,
+                      cantidad: valueOrDefault<int>(
+                        widget.productoInfo?.cantidad,
+                        0,
+                      ),
+                    ),
+                  ),
+                ),
+                if (functions
+                    .validarDisponibilidad(widget.productoInfo?.cantidad))
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(20.0, 8.0, 20.0, 24.0),
+                    child: FFButtonWidget(
+                      onPressed: () async {
+                        await CarritoTable().upsert({
+                          'usuario_id': currentUserUid,
+                          'producto_id': widget.productoInfo?.id,
+                          'cantidad': 1,
+                        }, onConflict: 'usuario_id,producto_id');
 
-                      context.pushNamed(CarritoWidget.routeName);
-                    },
-                    text: 'Agregar al carrito',
-                    options: FFButtonOptions(
-                      width: double.infinity,
-                      height: 50.0,
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                      iconPadding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                      color: Color(0xFF921717),
-                      textStyle:
-                          FlutterFlowTheme.of(context).titleSmall.override(
-                                font: GoogleFonts.inter(
+                        context.pushNamed(CarritoWidget.routeName);
+                      },
+                      text: 'Agregar al carrito',
+                      options: FFButtonOptions(
+                        width: double.infinity,
+                        height: 50.0,
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: Color(0xFF921717),
+                        textStyle:
+                            FlutterFlowTheme.of(context).titleSmall.override(
+                                  font: GoogleFonts.inter(
+                                    fontWeight: FontWeight.bold,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                                  color: Colors.white,
+                                  letterSpacing: 0.0,
                                   fontWeight: FontWeight.bold,
                                   fontStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .fontStyle,
                                 ),
-                                color: Colors.white,
-                                letterSpacing: 0.0,
-                                fontWeight: FontWeight.bold,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .fontStyle,
-                              ),
-                      elevation: 0.0,
-                      borderRadius: BorderRadius.circular(8.0),
+                        elevation: 0.0,
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
                     ),
                   ),
-                ),
               ].divide(SizedBox(height: 0.0)),
             ),
           ),

@@ -8,6 +8,8 @@ class DetallePedidoModel extends FlutterFlowModel<DetallePedidoWidget> {
 
   // Stores action output result for [Custom Action - actualizarEstadoPedido] action in Button widget.
   bool? estadoActualizado;
+  // Stores action output result for [Custom Action - actualizarEstadoPedido] action in Button widget.
+  bool? pedidoListo;
 
   @override
   void initState(BuildContext context) {}

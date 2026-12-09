@@ -1,9 +1,10 @@
 import '/backend/supabase/supabase.dart';
-import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -102,20 +103,20 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                     ),
                   );
                 }
-                List<PedidosRow> columnPedidosRowList = snapshot.data!;
+                List<PedidosRow> listViewPedidosRowList = snapshot.data!;
 
-                final columnPedidosRow = columnPedidosRowList.isNotEmpty
-                    ? columnPedidosRowList.first
+                final listViewPedidosRow = listViewPedidosRowList.isNotEmpty
+                    ? listViewPedidosRowList.first
                     : null;
 
-                return Column(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment:
-                      (FFCrossAxisAlignment.stretch).flutterValue,
-                  textBaseline: TextBaseline.alphabetic,
+                return ListView(
+                  padding: EdgeInsets.zero,
+                  primary: false,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.vertical,
                   children: [
                     Text(
-                      'Pedido #${columnPedidosRow?.id.toString()}',
+                      'Pedido #${listViewPedidosRow?.id.toString()}',
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.lora(
                               fontWeight: FontWeight.bold,
@@ -195,7 +196,7 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                                   ),
                             ),
                             Text(
-                              'Entrega: ${columnPedidosRow?.tipoEntrega}',
+                              'Entrega: ${listViewPedidosRow?.tipoEntrega}',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -217,7 +218,7 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                                   ),
                             ),
                             Text(
-                              'Estado: ${columnPedidosRow?.estado}',
+                              'Estado: ${listViewPedidosRow?.estado}',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -234,6 +235,15 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                                         .bodyMedium
                                         .fontStyle,
                                   ),
+                            ),
+                            Container(
+                              width: 180.0,
+                              height: 36.0,
+                              child: custom_widgets.EstadoPedidoBadge(
+                                width: 180.0,
+                                height: 36.0,
+                                estado: listViewPedidosRow!.estado!,
+                              ),
                             ),
                           ],
                         ),
@@ -349,18 +359,96 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                         ),
                       ),
                     ),
+                    if (functions.esPedidoPendiente(listViewPedidosRow.estado))
+                      FFButtonWidget(
+                        onPressed: () async {
+                          _model.estadoActualizado =
+                              await actions.actualizarEstadoPedido(
+                            widget.pedidoId!,
+                            'En preparación',
+                          );
+                          if (_model.estadoActualizado == true) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Pedido actualizado correctamente.',
+                                  style: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
+                                  ),
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).secondary,
+                              ),
+                            );
+
+                            context.pushNamed(GestionPedidosWidget.routeName);
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'No se pudo actualizar el pedido.',
+                                  style: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
+                                  ),
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).secondary,
+                              ),
+                            );
+                          }
+
+                          safeSetState(() {});
+                        },
+                        text: 'Marcar en preparación',
+                        options: FFButtonOptions(
+                          height: 50.0,
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              16.0, 0.0, 16.0, 0.0),
+                          iconPadding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 0.0, 0.0, 0.0),
+                          color: Color(0xFF921717),
+                          textStyle:
+                              FlutterFlowTheme.of(context).titleSmall.override(
+                                    font: GoogleFonts.interTight(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
+                                    ),
+                                    color: Colors.white,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                          elevation: 0.0,
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                      ),
                     FFButtonWidget(
                       onPressed: () async {
-                        _model.estadoActualizado =
+                        _model.pedidoListo =
                             await actions.actualizarEstadoPedido(
-                          widget.pedidoId!,
-                          'En preparación',
+                          valueOrDefault<int>(
+                            widget.pedidoId,
+                            0,
+                          ),
+                          'Listo',
                         );
-                        if (_model.estadoActualizado == true) {
+                        if (_model.pedidoListo == true) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'Pedido actualizado correctamente.',
+                                'Pedido listo para entregar.',
                                 style: TextStyle(
                                   color:
                                       FlutterFlowTheme.of(context).primaryText,
@@ -391,41 +479,6 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                         }
 
                         safeSetState(() {});
-                      },
-                      text: 'Marcar en preparación',
-                      options: FFButtonOptions(
-                        height: 50.0,
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            16.0, 0.0, 16.0, 0.0),
-                        iconPadding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                        color: Color(0xFF921717),
-                        textStyle:
-                            FlutterFlowTheme.of(context).titleSmall.override(
-                                  font: GoogleFonts.interTight(
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                                  color: Colors.white,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontStyle,
-                                ),
-                        elevation: 0.0,
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                    ),
-                    FFButtonWidget(
-                      onPressed: () {
-                        print('Button pressed ...');
                       },
                       text: 'Marcar como listo',
                       options: FFButtonOptions(
@@ -461,7 +514,7 @@ class _DetallePedidoWidgetState extends State<DetallePedidoWidget> {
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
-                  ].divide(SizedBox(height: 14.0)),
+                  ],
                 );
               },
             ),
