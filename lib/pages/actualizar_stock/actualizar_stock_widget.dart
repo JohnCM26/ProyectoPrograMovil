@@ -1,14 +1,21 @@
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'actualizar_stock_model.dart';
 export 'actualizar_stock_model.dart';
 
 class ActualizarStockWidget extends StatefulWidget {
-  const ActualizarStockWidget({super.key});
+  const ActualizarStockWidget({
+    super.key,
+    required this.productoRow,
+  });
+
+  final VistaProductosRow? productoRow;
 
   static String routeName = 'ActualizarStock';
   static String routePath = '/actualizarStock';
@@ -81,7 +88,10 @@ class _ActualizarStockWidgetState extends State<ActualizarStockWidget> {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 Text(
-                  'Blusa de Seda Elegante',
+                  valueOrDefault<String>(
+                    widget.productoRow?.nombre,
+                    'No hay datos',
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.lora(
                           fontWeight: FontWeight.bold,
@@ -96,23 +106,55 @@ class _ActualizarStockWidgetState extends State<ActualizarStockWidget> {
                             FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                       ),
                 ),
-                Text(
-                  'Stock actual: 8',
-                  style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        font: GoogleFonts.inter(
-                          fontWeight: FlutterFlowTheme.of(context)
-                              .bodyMedium
-                              .fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                        ),
-                        color: FlutterFlowTheme.of(context).secondaryText,
-                        letterSpacing: 0.0,
-                        fontWeight:
-                            FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Text(
+                      'Stock actual: ',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontStyle,
+                          ),
+                    ),
+                    Text(
+                      valueOrDefault<String>(
+                        widget.productoRow?.cantidad?.toString(),
+                        '0',
                       ),
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontStyle,
+                          ),
+                    ),
+                  ],
                 ),
                 Container(
                   width: 200.0,
@@ -218,18 +260,87 @@ class _ActualizarStockWidgetState extends State<ActualizarStockWidget> {
                 ),
                 FFButtonWidget(
                   onPressed: () async {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          'Stock actualizado correctamente',
-                          style: TextStyle(
-                            color: FlutterFlowTheme.of(context).primaryText,
+                    if (_model.textController.text != '') {
+                      if (_model.textController.text != '0') {
+                        await InventarioTable().update(
+                          data: {
+                            'cantidad':
+                                int.tryParse(_model.textController.text),
+                          },
+                          matchingRows: (rows) => rows.eqOrNull(
+                            'producto_id',
+                            widget.productoRow?.id,
                           ),
-                        ),
-                        duration: Duration(milliseconds: 4000),
-                        backgroundColor: FlutterFlowTheme.of(context).secondary,
-                      ),
-                    );
+                        );
+                        await ProductosTable().update(
+                          data: {
+                            'id': widget.productoRow?.id,
+                            'activo': true,
+                          },
+                          matchingRows: (rows) => rows.eqOrNull(
+                            'id',
+                            widget.productoRow?.id,
+                          ),
+                        );
+                      } else {
+                        await InventarioTable().update(
+                          data: {
+                            'cantidad':
+                                int.tryParse(_model.textController.text),
+                          },
+                          matchingRows: (rows) => rows.eqOrNull(
+                            'producto_id',
+                            widget.productoRow?.id,
+                          ),
+                        );
+                        await ProductosTable().update(
+                          data: {
+                            'id': widget.productoRow?.id,
+                            'activo': false,
+                          },
+                          matchingRows: (rows) => rows.eqOrNull(
+                            'id',
+                            widget.productoRow?.id,
+                          ),
+                        );
+                      }
+
+                      await showDialog(
+                        context: context,
+                        builder: (alertDialogContext) {
+                          return AlertDialog(
+                            title: Text('Sistema'),
+                            content: Text('Se cambio el stock correctamente'),
+                            actions: [
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.pop(alertDialogContext),
+                                child: Text('Ok'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+
+                      context.pushNamed(GestionInventarioWidget.routeName);
+                    } else {
+                      await showDialog(
+                        context: context,
+                        builder: (alertDialogContext) {
+                          return AlertDialog(
+                            title: Text('Sistema'),
+                            content: Text('Tiene que haber datos en el stock'),
+                            actions: [
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.pop(alertDialogContext),
+                                child: Text('Ok'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    }
                   },
                   text: 'Actualizar',
                   options: FFButtonOptions(

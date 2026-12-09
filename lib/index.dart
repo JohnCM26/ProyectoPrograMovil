@@ -25,3 +25,5 @@ export '/pages/detalle_pedido/detalle_pedido_widget.dart'
     show DetallePedidoWidget;
 export '/pages/home_page_admin/home_page_admin_widget.dart'
     show HomePageAdminWidget;
+export '/pages/formulario_editar_producto/formulario_editar_producto_widget.dart'
+    show FormularioEditarProductoWidget;

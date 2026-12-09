@@ -1,5 +1,7 @@
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/form_field_controller.dart';
+import '/index.dart';
 import 'formulario_producto_widget.dart' show FormularioProductoWidget;
 import 'package:flutter/material.dart';
 
@@ -16,18 +18,24 @@ class FormularioProductoModel
   TextEditingController? txtPrecioTextController;
   String? Function(BuildContext, String?)? txtPrecioTextControllerValidator;
   // State field(s) for txtStock widget.
-  FocusNode? txtStockFocusNode;
-  TextEditingController? txtStockTextController;
-  String? Function(BuildContext, String?)? txtStockTextControllerValidator;
-  bool isDataUploading_imagenSubida = false;
-  FFUploadedFile uploadedLocalFile_imagenSubida =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_imagenSubida = '';
-
+  FocusNode? txtStockFocusNode1;
+  TextEditingController? txtStockTextController1;
+  String? Function(BuildContext, String?)? txtStockTextController1Validator;
+  // State field(s) for txtStock widget.
+  FocusNode? txtStockFocusNode2;
+  TextEditingController? txtStockTextController2;
+  String? Function(BuildContext, String?)? txtStockTextController2Validator;
+  // State field(s) for txtStock widget.
+  FocusNode? txtStockFocusNode3;
+  TextEditingController? txtStockTextController3;
+  String? Function(BuildContext, String?)? txtStockTextController3Validator;
+  // State field(s) for DropDown widget.
+  int? dropDownValue;
+  FormFieldController<int>? dropDownValueController;
   // Stores action output result for [Backend Call - Insert Row] action in Button widget.
-  ProductosRow? insertarProducto;
+  ProductosRow? salidaProducto1;
   // Stores action output result for [Backend Call - Insert Row] action in Button widget.
-  InventarioRow? insertarInventario;
+  ProductosRow? salidaProducto2;
 
   @override
   void initState(BuildContext context) {}
@@ -40,7 +48,13 @@ class FormularioProductoModel
     txtPrecioFocusNode?.dispose();
     txtPrecioTextController?.dispose();
 
-    txtStockFocusNode?.dispose();
-    txtStockTextController?.dispose();
+    txtStockFocusNode1?.dispose();
+    txtStockTextController1?.dispose();
+
+    txtStockFocusNode2?.dispose();
+    txtStockTextController2?.dispose();
+
+    txtStockFocusNode3?.dispose();
+    txtStockTextController3?.dispose();
   }
 }

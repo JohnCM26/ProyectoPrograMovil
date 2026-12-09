@@ -149,7 +149,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ActualizarStockWidget.routeName,
           path: ActualizarStockWidget.routePath,
-          builder: (context, params) => ActualizarStockWidget(),
+          builder: (context, params) => ActualizarStockWidget(
+            productoRow: params.getParam<VistaProductosRow>(
+              'productoRow',
+              ParamType.SupabaseRow,
+            ),
+          ),
         ),
         FFRoute(
           name: GestionPedidosWidget.routeName,
@@ -165,6 +170,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: HomePageAdminWidget.routeName,
           path: HomePageAdminWidget.routePath,
           builder: (context, params) => HomePageAdminWidget(),
+        ),
+        FFRoute(
+          name: FormularioEditarProductoWidget.routeName,
+          path: FormularioEditarProductoWidget.routePath,
+          builder: (context, params) => FormularioEditarProductoWidget(
+            productoEditar: params.getParam<VistaProductosRow>(
+              'productoEditar',
+              ParamType.SupabaseRow,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
