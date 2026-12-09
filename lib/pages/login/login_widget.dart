@@ -527,7 +527,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                         context.pushNamed(RegistroWidget.routeName);
                       },
                       child: Text(
-                        'Resgístrate aquí',
+                        'Regístrate aquí',
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.inter(
                                 fontWeight: FontWeight.w800,
