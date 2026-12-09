@@ -1,3 +1,4 @@
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -10,7 +11,12 @@ import 'detalle_producto_model.dart';
 export 'detalle_producto_model.dart';
 
 class DetalleProductoWidget extends StatefulWidget {
-  const DetalleProductoWidget({super.key});
+  const DetalleProductoWidget({
+    super.key,
+    required this.productoInfo,
+  });
+
+  final VistaProductosRow? productoInfo;
 
   static String routeName = 'DetalleProducto';
   static String routePath = '/detalleProducto';
@@ -48,7 +54,7 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         appBar: AppBar(
-          backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+          backgroundColor: Color(0xFF921717),
           automaticallyImplyLeading: false,
           leading: FlutterFlowIconButton(
             borderColor: Colors.transparent,
@@ -57,7 +63,7 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
             buttonSize: 60.0,
             icon: Icon(
               Icons.arrow_back_rounded,
-              color: Color(0xFF921717),
+              color: Colors.white,
               size: 30.0,
             ),
             onPressed: () async {
@@ -65,14 +71,14 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
             },
           ),
           title: Text(
-            'Volver',
+            'Detalle Producto',
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.lora(
                     fontWeight: FontWeight.w800,
                     fontStyle:
                         FlutterFlowTheme.of(context).headlineMedium.fontStyle,
                   ),
-                  color: Color(0xFF921717),
+                  color: FlutterFlowTheme.of(context).alternate,
                   fontSize: 28.0,
                   letterSpacing: 0.0,
                   fontWeight: FontWeight.w800,
@@ -80,27 +86,9 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                       FlutterFlowTheme.of(context).headlineMedium.fontStyle,
                 ),
           ),
-          actions: [
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 20.0, 0.0),
-              child: InkWell(
-                splashColor: Colors.transparent,
-                focusColor: Colors.transparent,
-                hoverColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () async {
-                  context.pushNamed(CarritoWidget.routeName);
-                },
-                child: Icon(
-                  Icons.shopping_cart,
-                  color: Color(0xFF921717),
-                  size: 30.0,
-                ),
-              ),
-            ),
-          ],
-          centerTitle: false,
-          elevation: 0.0,
+          actions: [],
+          centerTitle: true,
+          elevation: 2.0,
         ),
         body: SafeArea(
           top: true,
@@ -111,18 +99,6 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
               crossAxisAlignment: (FFCrossAxisAlignment.stretch).flutterValue,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    Container(
-                      width: MediaQuery.sizeOf(context).width * 1.0,
-                      height: 5.0,
-                      decoration: BoxDecoration(
-                        color: Color(0xB2C3C9CE),
-                      ),
-                    ),
-                  ],
-                ),
                 Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
                   child: Row(
@@ -132,13 +108,17 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                     children: [
                       Padding(
                         padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 0.0),
+                            EdgeInsetsDirectional.fromSTEB(0.0, 8.0, 0.0, 0.0),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(24.0),
-                          child: Image.asset(
-                            'assets/images/imagen_2026-11-17_234325631.png',
-                            height: MediaQuery.sizeOf(context).height * 0.6,
-                            fit: BoxFit.fill,
+                          child: Image.network(
+                            valueOrDefault<String>(
+                              widget.productoInfo?.imagenUrl,
+                              'https://icones.pro/wp-content/uploads/2021/06/icone-d-image-rouge.png',
+                            ),
+                            width: MediaQuery.sizeOf(context).width * 0.7,
+                            height: MediaQuery.sizeOf(context).height * 0.48,
+                            fit: BoxFit.contain,
                           ),
                         ),
                       ),
@@ -154,7 +134,10 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                     children: [
                       Flexible(
                         child: Text(
-                          'Blusa de Seda Elegante',
+                          valueOrDefault<String>(
+                            widget.productoInfo?.nombre,
+                            'No hay datos',
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.roboto(
@@ -164,9 +147,43 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                                           .fontStyle,
                                     ),
                                     color: Color(0xDB14181B),
-                                    fontSize: 40.0,
+                                    fontSize: 38.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w900,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding:
+                      EdgeInsetsDirectional.fromSTEB(16.0, 15.0, 16.0, 0.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          valueOrDefault<String>(
+                            widget.productoInfo?.descripcion,
+                            'No hay datos',
+                          ),
+                          style:
+                              FlutterFlowTheme.of(context).bodyMedium.override(
+                                    font: GoogleFonts.roboto(
+                                      fontWeight: FontWeight.normal,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xDB14181B),
+                                    fontSize: 20.0,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FontWeight.normal,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -184,7 +201,77 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                     mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
                     children: [
                       Text(
-                        '₡ 15,000',
+                        'Cantidad: ',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FontWeight.w600,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFF921717),
+                              fontSize: 20.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                      Text(
+                        valueOrDefault<String>(
+                          widget.productoInfo?.cantidad?.toString(),
+                          '0',
+                        ),
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FontWeight.w600,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFF921717),
+                              fontSize: 22.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding:
+                      EdgeInsetsDirectional.fromSTEB(20.0, 15.0, 20.0, 0.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
+                    children: [
+                      Text(
+                        '₡ ',
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FontWeight.w800,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFF921717),
+                              fontSize: 26.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w800,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                      ),
+                      Text(
+                        valueOrDefault<String>(
+                          widget.productoInfo?.precio?.toString(),
+                          '0',
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.inter(
                                 fontWeight: FontWeight.w800,

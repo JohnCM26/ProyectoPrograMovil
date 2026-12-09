@@ -35,4 +35,7 @@ class VistaProductosRow extends SupabaseDataRow {
 
   int? get cantidad => getField<int>('cantidad');
   set cantidad(int? value) => setField<int>('cantidad', value);
+
+  int? get categoriaId => getField<int>('categoria_id');
+  set categoriaId(int? value) => setField<int>('categoria_id', value);
 }

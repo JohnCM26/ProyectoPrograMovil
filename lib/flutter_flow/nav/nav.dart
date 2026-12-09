@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '/backend/supabase/supabase.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -103,7 +104,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: DetalleProductoWidget.routeName,
           path: DetalleProductoWidget.routePath,
-          builder: (context, params) => DetalleProductoWidget(),
+          builder: (context, params) => DetalleProductoWidget(
+            productoInfo: params.getParam<VistaProductosRow>(
+              'productoInfo',
+              ParamType.SupabaseRow,
+            ),
+          ),
         ),
         FFRoute(
           name: NotificacionesWidget.routeName,
