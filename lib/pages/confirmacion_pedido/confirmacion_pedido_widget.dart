@@ -3,6 +3,7 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -102,17 +103,16 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                     ),
                   );
                 }
-                List<PedidosRow> columnPedidosRowList = snapshot.data!;
+                List<PedidosRow> listViewPedidosRowList = snapshot.data!;
 
-                final columnPedidosRow = columnPedidosRowList.isNotEmpty
-                    ? columnPedidosRowList.first
+                final listViewPedidosRow = listViewPedidosRowList.isNotEmpty
+                    ? listViewPedidosRowList.first
                     : null;
 
-                return Column(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment:
-                      (FFCrossAxisAlignment.center).flutterValue,
-                  textBaseline: TextBaseline.alphabetic,
+                return ListView(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  scrollDirection: Axis.vertical,
                   children: [
                     Icon(
                       Icons.check_circle,
@@ -210,7 +210,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                     ),
                               ),
                               Text(
-                                'Pedido #${columnPedidosRow?.id.toString()}',
+                                'Pedido #${listViewPedidosRow?.id.toString()}',
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -233,7 +233,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                     ),
                               ),
                               Text(
-                                'Estado: ${columnPedidosRow?.estado}',
+                                'Estado: ${listViewPedidosRow?.estado}',
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -256,25 +256,17 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                           .fontStyle,
                                     ),
                               ),
-                              Text(
-                                'Total: ₡${columnPedidosRow?.total.toString()}',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.bold,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
-                                      ),
-                                      color: Color(0xFF921717),
-                                      fontSize: 17.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.bold,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
+                              Align(
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Container(
+                                  width: 280.0,
+                                  height: 85.0,
+                                  child: custom_widgets.ResumenPrecio(
+                                    width: 280.0,
+                                    height: 85.0,
+                                    total: listViewPedidosRow!.total!,
+                                  ),
+                                ),
                               ),
                             ].divide(SizedBox(height: 8.0)),
                           ),
@@ -313,7 +305,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
-                  ].divide(SizedBox(height: 16.0)),
+                  ],
                 );
               },
             ),

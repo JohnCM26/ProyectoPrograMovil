@@ -497,7 +497,6 @@ class _HomePageWidgetState extends State<HomePageWidget>
 
                                           return ListView.builder(
                                             padding: EdgeInsets.zero,
-                                            shrinkWrap: true,
                                             scrollDirection: Axis.vertical,
                                             itemCount:
                                                 listViewVistaProductosRowList
