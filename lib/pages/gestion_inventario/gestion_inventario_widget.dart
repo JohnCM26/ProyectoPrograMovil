@@ -76,6 +76,7 @@ class _GestionInventarioWidgetState extends State<GestionInventarioWidget> {
           child: Padding(
             padding: EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 20.0, 20.0),
             child: SingleChildScrollView(
+              primary: false,
               child: Column(
                 mainAxisSize: MainAxisSize.max,
                 children: [
@@ -127,6 +128,7 @@ class _GestionInventarioWidgetState extends State<GestionInventarioWidget> {
                           final listViewVistaProductosRow =
                               listViewVistaProductosRowList[listViewIndex];
                           return SingleChildScrollView(
+                            primary: false,
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
                               children: [
