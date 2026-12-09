@@ -49,8 +49,8 @@ class _HomePageAdminWidgetState extends State<HomePageAdminWidget>
 
     _model.tabBarController = TabController(
       vsync: this,
-      length: 5,
-      initialIndex: 4,
+      length: 4,
+      initialIndex: 3,
     )..addListener(() => safeSetState(() {}));
 
     _model.textController ??= TextEditingController();
@@ -1228,10 +1228,6 @@ class _HomePageAdminWidgetState extends State<HomePageAdminWidget>
                             mainAxisSize: MainAxisSize.max,
                             children: [],
                           ),
-                          Column(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [],
-                          ),
                         ],
                       ),
                     ),
@@ -1298,14 +1294,6 @@ class _HomePageAdminWidgetState extends State<HomePageAdminWidget>
                           ),
                           Tab(
                             icon: Icon(
-                              Icons.settings_sharp,
-                              size: 30.0,
-                            ),
-                            iconMargin: EdgeInsetsDirectional.fromSTEB(
-                                0.0, 25.0, 0.0, 0.0),
-                          ),
-                          Tab(
-                            icon: Icon(
                               Icons.person,
                               size: 30.0,
                             ),
@@ -1321,7 +1309,6 @@ class _HomePageAdminWidgetState extends State<HomePageAdminWidget>
                             () async {
                               context.pushNamed(CarritoWidget.routeName);
                             },
-                            () async {},
                             () async {}
                           ][i]();
                         },

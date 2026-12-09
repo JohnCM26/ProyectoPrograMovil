@@ -74,6 +74,7 @@ class _GestionProductosWidgetState extends State<GestionProductosWidget> {
         body: SafeArea(
           top: true,
           child: SingleChildScrollView(
+            primary: false,
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: [

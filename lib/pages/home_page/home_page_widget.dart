@@ -49,8 +49,8 @@ class _HomePageWidgetState extends State<HomePageWidget>
 
     _model.tabBarController = TabController(
       vsync: this,
-      length: 5,
-      initialIndex: 4,
+      length: 4,
+      initialIndex: 3,
     )..addListener(() => safeSetState(() {}));
 
     _model.textController ??= TextEditingController();
@@ -467,7 +467,10 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                       child: FutureBuilder<
                                           List<VistaProductosRow>>(
                                         future: VistaProductosTable().queryRows(
-                                          queryFn: (q) => q,
+                                          queryFn: (q) => q.eqOrNull(
+                                            'activo',
+                                            true,
+                                          ),
                                         ),
                                         builder: (context, snapshot) {
                                           // Customize what your widget looks like when it's loading.
@@ -1128,13 +1131,119 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                   .secondaryBackground,
                             ),
                           ),
-                          Column(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [],
-                          ),
-                          Column(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [],
+                          Padding(
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                20.0, 20.0, 20.0, 20.0),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.center).flutterValue,
+                              children: [
+                                Icon(
+                                  Icons.person,
+                                  color: Color(0xFF921717),
+                                  size: 80.0,
+                                ),
+                                Text(
+                                  'Mi perfil',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.lora(
+                                          fontWeight: FontWeight.bold,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        fontSize: 24.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.bold,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                                Text(
+                                  valueOrDefault<String>(
+                                    currentUserEmail,
+                                    'Correo no disponible',
+                                  ),
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        fontSize: 14.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                                Text(
+                                  'Correo dinámico',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        fontSize: 16.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                                Text(
+                                  'Cliente',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        fontSize: 14.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ].divide(SizedBox(height: 12.0)),
+                            ),
                           ),
                         ],
                       ),
@@ -1202,14 +1311,6 @@ class _HomePageWidgetState extends State<HomePageWidget>
                           ),
                           Tab(
                             icon: Icon(
-                              Icons.settings_sharp,
-                              size: 30.0,
-                            ),
-                            iconMargin: EdgeInsetsDirectional.fromSTEB(
-                                0.0, 25.0, 0.0, 0.0),
-                          ),
-                          Tab(
-                            icon: Icon(
                               Icons.person,
                               size: 30.0,
                             ),
@@ -1225,7 +1326,6 @@ class _HomePageWidgetState extends State<HomePageWidget>
                             () async {
                               context.pushNamed(CarritoWidget.routeName);
                             },
-                            () async {},
                             () async {}
                           ][i]();
                         },

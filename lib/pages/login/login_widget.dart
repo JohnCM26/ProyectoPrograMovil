@@ -392,78 +392,51 @@ class _LoginWidgetState extends State<LoginWidget> {
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: (FFMainAxisAlignment.center).flutterValue,
                   children: [
-                    FutureBuilder<List<UsersRow>>(
-                      future: UsersTable().querySingleRow(
-                        queryFn: (q) => q.eqOrNull(
-                          'id',
-                          currentUserUid,
-                        ),
-                      ),
-                      builder: (context, snapshot) {
-                        // Customize what your widget looks like when it's loading.
-                        if (!snapshot.hasData) {
-                          return Center(
-                            child: SizedBox(
-                              width: 50.0,
-                              height: 50.0,
-                              child: CircularProgressIndicator(
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  FlutterFlowTheme.of(context).primary,
-                                ),
-                              ),
-                            ),
-                          );
+                    FFButtonWidget(
+                      onPressed: () async {
+                        GoRouter.of(context).prepareAuthEvent();
+
+                        final user = await authManager.signInWithEmail(
+                          context,
+                          _model.emailTextController.text,
+                          _model.passwordTextController.text,
+                        );
+                        if (user == null) {
+                          return;
                         }
-                        List<UsersRow> buttonUsersRowList = snapshot.data!;
 
-                        final buttonUsersRow = buttonUsersRowList.isNotEmpty
-                            ? buttonUsersRowList.first
-                            : null;
+                        _model.idUsuario = await UsersTable().queryRows(
+                          queryFn: (q) => q.eqOrNull(
+                            'id',
+                            currentUserUid,
+                          ),
+                        );
+                        FFAppState().rolUsuario = valueOrDefault<String>(
+                          _model.idUsuario?.firstOrNull?.role,
+                          'cliente',
+                        );
+                        safeSetState(() {});
+                        if (FFAppState().rolUsuario == 'admin') {
+                          context.pushNamedAuth(
+                              HomePageAdminWidget.routeName, context.mounted);
+                        } else {
+                          context.pushNamedAuth(
+                              HomePageWidget.routeName, context.mounted);
+                        }
 
-                        return FFButtonWidget(
-                          onPressed: () async {
-                            GoRouter.of(context).prepareAuthEvent();
-
-                            final user = await authManager.signInWithEmail(
-                              context,
-                              _model.emailTextController.text,
-                              _model.passwordTextController.text,
-                            );
-                            if (user == null) {
-                              return;
-                            }
-
-                            _model.idUsuario = await UsersTable().queryRows(
-                              queryFn: (q) => q.eqOrNull(
-                                'id',
-                                currentUserUid,
-                              ),
-                            );
-                            FFAppState().rolUsuario = buttonUsersRow!.role!;
-                            safeSetState(() {});
-                            if (FFAppState().rolUsuario == 'admin') {
-                              context.pushNamedAuth(
-                                  HomePageAdminWidget.routeName,
-                                  context.mounted);
-                            } else {
-                              context.pushNamedAuth(
-                                  HomePageWidget.routeName, context.mounted);
-                            }
-
-                            safeSetState(() {});
-                          },
-                          text: 'Iniciar Sesión',
-                          options: FFButtonOptions(
-                            width: MediaQuery.sizeOf(context).width * 0.4,
-                            height: MediaQuery.sizeOf(context).height * 0.06,
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                                16.0, 0.0, 16.0, 0.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                0.0, 0.0, 0.0, 0.0),
-                            color: Color(0xFF921717),
-                            textStyle: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .override(
+                        safeSetState(() {});
+                      },
+                      text: 'Iniciar Sesión',
+                      options: FFButtonOptions(
+                        width: MediaQuery.sizeOf(context).width * 0.4,
+                        height: MediaQuery.sizeOf(context).height * 0.06,
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            16.0, 0.0, 16.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: Color(0xFF921717),
+                        textStyle:
+                            FlutterFlowTheme.of(context).titleSmall.override(
                                   font: GoogleFonts.interTight(
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleSmall
@@ -482,11 +455,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       .titleSmall
                                       .fontStyle,
                                 ),
-                            elevation: 0.0,
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                        );
-                      },
+                        elevation: 0.0,
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
                     ),
                   ],
                 ),
@@ -527,7 +498,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                         context.pushNamed(RegistroWidget.routeName);
                       },
                       child: Text(
-                        'Resgístrate aquí',
+                        'Regístrate aquí',
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.inter(
                                 fontWeight: FontWeight.w800,

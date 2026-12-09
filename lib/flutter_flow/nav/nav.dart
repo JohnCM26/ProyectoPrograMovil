@@ -129,7 +129,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ConfirmacionPedidoWidget.routeName,
           path: ConfirmacionPedidoWidget.routePath,
-          builder: (context, params) => ConfirmacionPedidoWidget(),
+          builder: (context, params) => ConfirmacionPedidoWidget(
+            pedidoId: params.getParam(
+              'pedidoId',
+              ParamType.int,
+            ),
+          ),
         ),
         FFRoute(
           name: GestionProductosWidget.routeName,
@@ -164,7 +169,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: DetallePedidoWidget.routeName,
           path: DetallePedidoWidget.routePath,
-          builder: (context, params) => DetallePedidoWidget(),
+          builder: (context, params) => DetallePedidoWidget(
+            pedidoId: params.getParam(
+              'pedidoId',
+              ParamType.int,
+            ),
+          ),
         ),
         FFRoute(
           name: HomePageAdminWidget.routeName,

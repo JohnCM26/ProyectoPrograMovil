@@ -1,3 +1,4 @@
+import '/auth/supabase_auth/auth_util.dart';
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -296,6 +297,12 @@ class _DetalleProductoWidgetState extends State<DetalleProductoWidget> {
                       EdgeInsetsDirectional.fromSTEB(20.0, 8.0, 20.0, 24.0),
                   child: FFButtonWidget(
                     onPressed: () async {
+                      await CarritoTable().upsert({
+                        'usuario_id': currentUserUid,
+                        'producto_id': widget.productoInfo?.id,
+                        'cantidad': 1,
+                      }, onConflict: 'usuario_id,producto_id');
+
                       context.pushNamed(CarritoWidget.routeName);
                     },
                     text: 'Agregar al carrito',
