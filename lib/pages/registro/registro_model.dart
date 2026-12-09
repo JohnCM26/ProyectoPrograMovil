@@ -6,24 +6,44 @@ import 'package:flutter/material.dart';
 class RegistroModel extends FlutterFlowModel<RegistroWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode1;
-  TextEditingController? textController1;
-  String? Function(BuildContext, String?)? textController1Validator;
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode2;
-  TextEditingController? textController2;
-  String? Function(BuildContext, String?)? textController2Validator;
+  // State field(s) for TextFieldEmail widget.
+  FocusNode? textFieldEmailFocusNode;
+  TextEditingController? textFieldEmailTextController;
+  String? Function(BuildContext, String?)?
+      textFieldEmailTextControllerValidator;
+  // State field(s) for TextFieldPassword widget.
+  late FocusNode textFieldPasswordPasswordVisibilityFocusNode;
+  FocusNode? textFieldPasswordFocusNode;
+  TextEditingController? textFieldPasswordTextController;
+  late bool textFieldPasswordVisibility;
+  String? Function(BuildContext, String?)?
+      textFieldPasswordTextControllerValidator;
+  // State field(s) for TextFieldConfirm widget.
+  late FocusNode textFieldConfirmPasswordVisibilityFocusNode;
+  FocusNode? textFieldConfirmFocusNode;
+  TextEditingController? textFieldConfirmTextController;
+  late bool textFieldConfirmVisibility;
+  String? Function(BuildContext, String?)?
+      textFieldConfirmTextControllerValidator;
 
   @override
-  void initState(BuildContext context) {}
+  void initState(BuildContext context) {
+    textFieldPasswordPasswordVisibilityFocusNode = FocusNode();
+    textFieldPasswordVisibility = false;
+    textFieldConfirmPasswordVisibilityFocusNode = FocusNode();
+    textFieldConfirmVisibility = false;
+  }
 
   @override
   void dispose() {
-    textFieldFocusNode1?.dispose();
-    textController1?.dispose();
+    textFieldEmailFocusNode?.dispose();
+    textFieldEmailTextController?.dispose();
 
-    textFieldFocusNode2?.dispose();
-    textController2?.dispose();
+    textFieldPasswordFocusNode?.dispose();
+    textFieldPasswordTextController?.dispose();
+    textFieldPasswordPasswordVisibilityFocusNode.dispose();
+    textFieldConfirmFocusNode?.dispose();
+    textFieldConfirmTextController?.dispose();
+    textFieldConfirmPasswordVisibilityFocusNode.dispose();
   }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '/backend/supabase/supabase.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -103,7 +104,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: DetalleProductoWidget.routeName,
           path: DetalleProductoWidget.routePath,
-          builder: (context, params) => DetalleProductoWidget(),
+          builder: (context, params) => DetalleProductoWidget(
+            productoInfo: params.getParam<VistaProductosRow>(
+              'productoInfo',
+              ParamType.SupabaseRow,
+            ),
+          ),
         ),
         FFRoute(
           name: NotificacionesWidget.routeName,
@@ -143,7 +149,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ActualizarStockWidget.routeName,
           path: ActualizarStockWidget.routePath,
-          builder: (context, params) => ActualizarStockWidget(),
+          builder: (context, params) => ActualizarStockWidget(
+            productoRow: params.getParam<VistaProductosRow>(
+              'productoRow',
+              ParamType.SupabaseRow,
+            ),
+          ),
         ),
         FFRoute(
           name: GestionPedidosWidget.routeName,
@@ -154,6 +165,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: DetallePedidoWidget.routeName,
           path: DetallePedidoWidget.routePath,
           builder: (context, params) => DetallePedidoWidget(),
+        ),
+        FFRoute(
+          name: HomePageAdminWidget.routeName,
+          path: HomePageAdminWidget.routePath,
+          builder: (context, params) => HomePageAdminWidget(),
+        ),
+        FFRoute(
+          name: FormularioEditarProductoWidget.routeName,
+          path: FormularioEditarProductoWidget.routePath,
+          builder: (context, params) => FormularioEditarProductoWidget(
+            productoEditar: params.getParam<VistaProductosRow>(
+              'productoEditar',
+              ParamType.SupabaseRow,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

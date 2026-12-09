@@ -1,4 +1,5 @@
 import '/auth/supabase_auth/auth_util.dart';
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -6,6 +7,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'login_model.dart';
 export 'login_model.dart';
 
@@ -45,6 +47,8 @@ class _LoginWidgetState extends State<LoginWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -388,33 +392,78 @@ class _LoginWidgetState extends State<LoginWidget> {
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: (FFMainAxisAlignment.center).flutterValue,
                   children: [
-                    FFButtonWidget(
-                      onPressed: () async {
-                        GoRouter.of(context).prepareAuthEvent();
-
-                        final user = await authManager.signInWithEmail(
-                          context,
-                          _model.emailTextController.text,
-                          _model.passwordTextController.text,
-                        );
-                        if (user == null) {
-                          return;
+                    FutureBuilder<List<UsersRow>>(
+                      future: UsersTable().querySingleRow(
+                        queryFn: (q) => q.eqOrNull(
+                          'id',
+                          currentUserUid,
+                        ),
+                      ),
+                      builder: (context, snapshot) {
+                        // Customize what your widget looks like when it's loading.
+                        if (!snapshot.hasData) {
+                          return Center(
+                            child: SizedBox(
+                              width: 50.0,
+                              height: 50.0,
+                              child: CircularProgressIndicator(
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  FlutterFlowTheme.of(context).primary,
+                                ),
+                              ),
+                            ),
+                          );
                         }
+                        List<UsersRow> buttonUsersRowList = snapshot.data!;
 
-                        context.goNamedAuth(
-                            HomePageWidget.routeName, context.mounted);
-                      },
-                      text: 'Iniciar Sesión',
-                      options: FFButtonOptions(
-                        width: MediaQuery.sizeOf(context).width * 0.4,
-                        height: MediaQuery.sizeOf(context).height * 0.06,
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            16.0, 0.0, 16.0, 0.0),
-                        iconPadding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                        color: Color(0xFF921717),
-                        textStyle:
-                            FlutterFlowTheme.of(context).titleSmall.override(
+                        final buttonUsersRow = buttonUsersRowList.isNotEmpty
+                            ? buttonUsersRowList.first
+                            : null;
+
+                        return FFButtonWidget(
+                          onPressed: () async {
+                            GoRouter.of(context).prepareAuthEvent();
+
+                            final user = await authManager.signInWithEmail(
+                              context,
+                              _model.emailTextController.text,
+                              _model.passwordTextController.text,
+                            );
+                            if (user == null) {
+                              return;
+                            }
+
+                            _model.idUsuario = await UsersTable().queryRows(
+                              queryFn: (q) => q.eqOrNull(
+                                'id',
+                                currentUserUid,
+                              ),
+                            );
+                            FFAppState().rolUsuario = buttonUsersRow!.role!;
+                            safeSetState(() {});
+                            if (FFAppState().rolUsuario == 'admin') {
+                              context.pushNamedAuth(
+                                  HomePageAdminWidget.routeName,
+                                  context.mounted);
+                            } else {
+                              context.pushNamedAuth(
+                                  HomePageWidget.routeName, context.mounted);
+                            }
+
+                            safeSetState(() {});
+                          },
+                          text: 'Iniciar Sesión',
+                          options: FFButtonOptions(
+                            width: MediaQuery.sizeOf(context).width * 0.4,
+                            height: MediaQuery.sizeOf(context).height * 0.06,
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                16.0, 0.0, 16.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: Color(0xFF921717),
+                            textStyle: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
                                   font: GoogleFonts.interTight(
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleSmall
@@ -433,9 +482,11 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       .titleSmall
                                       .fontStyle,
                                 ),
-                        elevation: 0.0,
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
+                            elevation: 0.0,
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
