@@ -697,7 +697,7 @@ class _HomePageAdminWidgetState extends State<HomePageAdminWidget>
                                                                   .circular(
                                                                       8.0),
                                                           child: Image.network(
-                                                            'https://www.xamai.com/wp-content/uploads/2026/04/hs_control-inventarios-1.webp',
+                                                            'https://imgs.search.brave.com/4yhL_vObZJYCoxN2xKisWjUN417xbojzdcrJ9s33E-w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9oYWNl/ci1vcmRlbi1pbHVz/dHJhY2lvbmVzLWRl/LXZlY3RvcmVzLWRp/YnVqb3MtYW5pbWFk/b3MtYWlzbGFkb3Mt/ZW4tbCVDMyVBRG5l/YS1qb3Zlbi1zb3N0/ZW5pZW5kby11bi10/ZWwlQzMlQTlmb25v/LWxhLW1hbm8teS1j/b21wcmFuZG8tMjY2/MTU0MDA0LmpwZw',
                                                             width: 70.0,
                                                             height: 85.0,
                                                             fit: BoxFit.cover,
