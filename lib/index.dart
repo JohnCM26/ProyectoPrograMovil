@@ -4,8 +4,6 @@ export '/pages/login/login_widget.dart' show LoginWidget;
 export '/pages/registro/registro_widget.dart' show RegistroWidget;
 export '/pages/detalle_producto/detalle_producto_widget.dart'
     show DetalleProductoWidget;
-export '/pages/notificaciones/notificaciones_widget.dart'
-    show NotificacionesWidget;
 export '/pages/carrito/carrito_widget.dart' show CarritoWidget;
 export '/pages/opciones_entrega/opciones_entrega_widget.dart'
     show OpcionesEntregaWidget;

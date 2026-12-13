@@ -112,11 +112,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: NotificacionesWidget.routeName,
-          path: NotificacionesWidget.routePath,
-          builder: (context, params) => NotificacionesWidget(),
-        ),
-        FFRoute(
           name: CarritoWidget.routeName,
           path: CarritoWidget.routePath,
           builder: (context, params) => CarritoWidget(),

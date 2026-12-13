@@ -5,7 +5,6 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -81,7 +80,8 @@ class _CarritoWidgetState extends State<CarritoWidget> {
           child: Padding(
             padding: EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 20.0, 20.0),
             child: Column(
-              mainAxisSize: MainAxisSize.max,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: (FFMainAxisAlignment.center).flutterValue,
               children: [
                 Text(
                   'Tu carrito',
@@ -138,11 +138,10 @@ class _CarritoWidgetState extends State<CarritoWidget> {
                           final listViewVistaCarritoRow =
                               listViewVistaCarritoRowList[listViewIndex];
                           return Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                                10.0, 10.0, 10.0, 10.0),
+                            padding: EdgeInsets.all(10.0),
                             child: Container(
                               width: double.infinity,
-                              height: 110.0,
+                              height: 150.0,
                               decoration: BoxDecoration(
                                 color: FlutterFlowTheme.of(context)
                                     .secondaryBackground,
@@ -184,7 +183,7 @@ class _CarritoWidgetState extends State<CarritoWidget> {
                                           Text(
                                             valueOrDefault<String>(
                                               listViewVistaCarritoRow.nombre,
-                                              'Producto',
+                                              'Producto sin nombre',
                                             ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
@@ -212,8 +211,10 @@ class _CarritoWidgetState extends State<CarritoWidget> {
                                               formatNumber(
                                                 listViewVistaCarritoRow.precio,
                                                 formatType: FormatType.decimal,
+                                                decimalType:
+                                                    DecimalType.automatic,
                                               ),
-                                              '0',
+                                              '0.00',
                                             ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
@@ -241,7 +242,7 @@ class _CarritoWidgetState extends State<CarritoWidget> {
                                             valueOrDefault<String>(
                                               listViewVistaCarritoRow.cantidad
                                                   .toString(),
-                                              '0',
+                                              '1',
                                             ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
@@ -276,13 +277,16 @@ class _CarritoWidgetState extends State<CarritoWidget> {
                                                 ),
                                           ),
                                           Text(
-                                            functions
-                                                .calcularSubtotal(
-                                                    listViewVistaCarritoRow
-                                                        .precio,
-                                                    listViewVistaCarritoRow
-                                                        .cantidad)
-                                                .toString(),
+                                            valueOrDefault<String>(
+                                              formatNumber(
+                                                listViewVistaCarritoRow
+                                                    .subtotal,
+                                                formatType: FormatType.decimal,
+                                                decimalType:
+                                                    DecimalType.automatic,
+                                              ),
+                                              '0.00',
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
