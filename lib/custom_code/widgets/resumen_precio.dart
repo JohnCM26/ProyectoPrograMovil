@@ -37,6 +37,7 @@ class _ResumenPrecioState extends State<ResumenPrecio> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
@@ -48,7 +49,12 @@ class _ResumenPrecioState extends State<ResumenPrecio> {
           ),
           const SizedBox(height: 4),
           Text(
-            '₡${widget.total.toStringAsFixed(2)}',
+            formatNumber(
+              widget.total,
+              formatType: FormatType.custom,
+              format: '₡#,##0.00',
+              locale: 'en_US',
+            ),
             style: const TextStyle(
               color: Color(0xFF921717),
               fontSize: 24,

@@ -116,11 +116,11 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                   children: [
                     Icon(
                       Icons.check_circle,
-                      color: Color(0xFF921717),
+                      color: Color(0xFF2E7D32),
                       size: 70.0,
                     ),
                     Text(
-                      '¡Pedido realizado con éxito!',
+                      '\t¡Pedido realizado con éxito!',
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.lora(
@@ -129,7 +129,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                   .bodyMedium
                                   .fontStyle,
                             ),
-                            fontSize: 24.0,
+                            fontSize: 22.0,
                             letterSpacing: 0.0,
                             fontWeight: FontWeight.bold,
                             fontStyle: FlutterFlowTheme.of(context)
@@ -138,7 +138,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                           ),
                     ),
                     Text(
-                      'Tu pedido fue registrado correctamente. Aura Boutique se pondrá en contacto contigo para coordinar los detalles.',
+                      'Gracias por comprar en Aura Boutique. Te notificaremos cuando tu pedido esté listo.',
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.inter(
@@ -149,7 +149,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                   .bodyMedium
                                   .fontStyle,
                             ),
-                            color: FlutterFlowTheme.of(context).secondaryText,
+                            color: Color(0xFF757575),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodyMedium
@@ -160,22 +160,14 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                           ),
                     ),
                     Padding(
-                      padding: EdgeInsetsDirectional.fromSTEB(
-                          16.0, 16.0, 16.0, 16.0),
+                      padding: EdgeInsets.all(16.0),
                       child: Container(
-                        width: MediaQuery.sizeOf(context).width * 1.0,
-                        height: 133.29,
+                        width: double.infinity,
                         decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(12.0),
-                            topRight: Radius.circular(12.0),
-                            bottomLeft: Radius.circular(12.0),
-                            bottomRight: Radius.circular(12.0),
-                          ),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12.0),
                           border: Border.all(
-                            color: FlutterFlowTheme.of(context).secondaryText,
+                            color: Color(0xFFE0E0E0),
                             width: 1.0,
                           ),
                         ),
@@ -183,7 +175,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                           padding: EdgeInsetsDirectional.fromSTEB(
                               10.0, 10.0, 10.0, 10.0),
                           child: Column(
-                            mainAxisSize: MainAxisSize.max,
+                            mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment:
                                 (FFMainAxisAlignment.start).flutterValue,
                             crossAxisAlignment:
@@ -232,29 +224,51 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                           .fontStyle,
                                     ),
                               ),
-                              Text(
-                                'Estado: ${listViewPedidosRow?.estado}',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    (FFMainAxisAlignment.spaceBetween)
+                                        .flutterValue,
+                                children: [
+                                  Text(
+                                    'Estado: ',
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                  Container(
+                                    width: 130.0,
+                                    height: 30.0,
+                                    child: custom_widgets.EstadoPedidoBadge(
+                                      width: 130.0,
+                                      height: 30.0,
+                                      estado: valueOrDefault<String>(
+                                        listViewPedidosRow?.estado,
+                                        'Sin estado',
                                       ),
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryText,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
                                     ),
+                                  ),
+                                ],
                               ),
                               Align(
                                 alignment: AlignmentDirectional(0.0, 0.0),
@@ -268,7 +282,7 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                                   ),
                                 ),
                               ),
-                            ].divide(SizedBox(height: 8.0)),
+                            ].divide(SizedBox(height: 10.0)),
                           ),
                         ),
                       ),
@@ -280,12 +294,12 @@ class _ConfirmacionPedidoWidgetState extends State<ConfirmacionPedidoWidget> {
                       text: 'Volver al inicio',
                       options: FFButtonOptions(
                         width: MediaQuery.sizeOf(context).width * 1.0,
-                        height: 50.0,
+                        height: 48.0,
                         padding: EdgeInsetsDirectional.fromSTEB(
                             16.0, 0.0, 16.0, 0.0),
                         iconPadding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                        color: Color(0xFF921717),
+                        color: Color(0xFF990F0F),
                         textStyle:
                             FlutterFlowTheme.of(context).titleSmall.override(
                                   font: GoogleFonts.interTight(

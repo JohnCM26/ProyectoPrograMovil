@@ -1,4 +1,5 @@
 import '/backend/supabase/supabase.dart';
+import '/components/estado_vacio_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -73,33 +74,34 @@ class _GestionInventarioWidgetState extends State<GestionInventarioWidget> {
         ),
         body: SafeArea(
           top: true,
-          child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 20.0, 20.0),
-            child: SingleChildScrollView(
-              primary: false,
-              child: Column(
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Text(
-                    'Inventario',
-                    style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          font: GoogleFonts.lora(
-                            fontWeight: FontWeight.bold,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontStyle,
-                          ),
-                          color: Color(0xFF921717),
-                          fontSize: 24.0,
-                          letterSpacing: 0.0,
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 0.0, 0.0),
+                child: Text(
+                  'Inventario',
+                  style: FlutterFlowTheme.of(context).bodyMedium.override(
+                        font: GoogleFonts.lora(
                           fontWeight: FontWeight.bold,
                           fontStyle:
                               FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                         ),
-                  ),
-                  FutureBuilder<List<VistaProductosRow>>(
+                        color: Color(0xFF921717),
+                        fontSize: 24.0,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.bold,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                      ),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(16.0),
+                  child: FutureBuilder<List<VistaProductosRow>>(
                     future: VistaProductosTable().queryRows(
-                      queryFn: (q) => q,
+                      queryFn: (q) => q.order('nombre', ascending: true),
                     ),
                     builder: (context, snapshot) {
                       // Customize what your widget looks like when it's loading.
@@ -118,6 +120,18 @@ class _GestionInventarioWidgetState extends State<GestionInventarioWidget> {
                       }
                       List<VistaProductosRow> listViewVistaProductosRowList =
                           snapshot.data!;
+
+                      if (listViewVistaProductosRowList.isEmpty) {
+                        return EstadoVacioWidget(
+                          titulo: 'Inventario vacío',
+                          descripcion:
+                              'Aquí podrás consultar las existencias de los productos.',
+                          icono: Icon(
+                            Icons.inventory_2_outlined,
+                            size: 70.0,
+                          ),
+                        );
+                      }
 
                       return ListView.builder(
                         padding: EdgeInsets.zero,
@@ -505,9 +519,9 @@ class _GestionInventarioWidgetState extends State<GestionInventarioWidget> {
                       );
                     },
                   ),
-                ].divide(SizedBox(height: 12.0)),
+                ),
               ),
-            ),
+            ].divide(SizedBox(height: 12.0)),
           ),
         ),
       ),

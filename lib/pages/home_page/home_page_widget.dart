@@ -1,5 +1,6 @@
 import '/auth/supabase_auth/auth_util.dart';
 import '/backend/supabase/supabase.dart';
+import '/components/estado_vacio_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_styled_border.dart';
@@ -10,7 +11,6 @@ import '/index.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'home_page_model.dart';
 export 'home_page_model.dart';
@@ -35,17 +35,6 @@ class _HomePageWidgetState extends State<HomePageWidget>
   void initState() {
     super.initState();
     _model = createModel(context, () => HomePageModel());
-
-    // On page load action.
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      safeSetState(() {
-        _model.tabBarController!.animateTo(
-          0,
-          duration: Duration(milliseconds: 300),
-          curve: Curves.ease,
-        );
-      });
-    });
 
     _model.tabBarController = TabController(
       vsync: this,
@@ -105,26 +94,45 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                   (FFMainAxisAlignment.spaceBetween)
                                       .flutterValue,
                               children: [
-                                AutoSizeText(
-                                  () {
-                                    if (_model.tabBarCurrentIndex == 0) {
-                                      return 'Aura Boutique';
-                                    } else if (_model.tabBarCurrentIndex == 1) {
-                                      return 'Categorias';
-                                    } else if (_model.tabBarCurrentIndex == 2) {
-                                      return 'Notificaciones';
-                                    } else if (_model.tabBarCurrentIndex == 3) {
-                                      return 'Perfil';
-                                    } else if (_model.tabBarCurrentIndex == 4) {
-                                      return 'Perfil';
-                                    } else {
-                                      return 'Aura Boutique';
-                                    }
-                                  }(),
-                                  style: FlutterFlowTheme.of(context)
-                                      .headlineSmall
-                                      .override(
-                                        font: GoogleFonts.interTight(
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 10.0, 0.0, 0.0),
+                                  child: AutoSizeText(
+                                    () {
+                                      if (_model.tabBarCurrentIndex == 0) {
+                                        return 'Aura Boutique';
+                                      } else if (_model.tabBarCurrentIndex ==
+                                          1) {
+                                        return 'Categorias';
+                                      } else if (_model.tabBarCurrentIndex ==
+                                          2) {
+                                        return 'Notificaciones';
+                                      } else if (_model.tabBarCurrentIndex ==
+                                          3) {
+                                        return 'Perfil';
+                                      } else if (_model.tabBarCurrentIndex ==
+                                          4) {
+                                        return 'Perfil';
+                                      } else {
+                                        return 'Aura Boutique';
+                                      }
+                                    }(),
+                                    style: FlutterFlowTheme.of(context)
+                                        .headlineSmall
+                                        .override(
+                                          font: GoogleFonts.interTight(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .headlineSmall
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .headlineSmall
+                                                    .fontStyle,
+                                          ),
+                                          color: FlutterFlowTheme.of(context)
+                                              .secondaryBackground,
+                                          letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .headlineSmall
@@ -134,16 +142,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                   .headlineSmall
                                                   .fontStyle,
                                         ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .headlineSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .headlineSmall
-                                            .fontStyle,
-                                      ),
+                                  ),
                                 ),
                                 FutureBuilder<List<VistaCarritoRow>>(
                                   future: VistaCarritoTable().queryRows(
@@ -1112,177 +1111,153 @@ class _HomePageWidgetState extends State<HomePageWidget>
                               },
                             ),
                           ),
-                          Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                                20.0, 20.0, 20.0, 20.0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1.0, 0.0),
-                                  child: Text(
-                                    'Tus notificaciones',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.lora(
-                                            fontWeight: FontWeight.bold,
-                                            fontStyle:
+                          Column(
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Expanded(
+                                child: Padding(
+                                  padding: EdgeInsets.all(16.0),
+                                  child: FutureBuilder<List<NotificacionesRow>>(
+                                    future: NotificacionesTable().queryRows(
+                                      queryFn: (q) => q
+                                          .eqOrNull(
+                                            'usuario_id',
+                                            currentUserUid,
+                                          )
+                                          .order('fecha_creacion'),
+                                    ),
+                                    builder: (context, snapshot) {
+                                      // Customize what your widget looks like when it's loading.
+                                      if (!snapshot.hasData) {
+                                        return Center(
+                                          child: SizedBox(
+                                            width: 50.0,
+                                            height: 50.0,
+                                            child: CircularProgressIndicator(
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
                                                 FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFF990F0F),
-                                          fontSize: 22.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.bold,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1.0, 0.0),
-                                  child: Text(
-                                    'Aquí podrás consultar las novedades relacionadas con tus pedidos.',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFF757575),
-                                          fontSize: 13.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ),
-                                FutureBuilder<List<NotificacionesRow>>(
-                                  future: NotificacionesTable().queryRows(
-                                    queryFn: (q) => q
-                                        .eqOrNull(
-                                          'usuario_id',
-                                          currentUserUid,
-                                        )
-                                        .order('fecha_creacion'),
-                                  ),
-                                  builder: (context, snapshot) {
-                                    // Customize what your widget looks like when it's loading.
-                                    if (!snapshot.hasData) {
-                                      return Center(
-                                        child: SizedBox(
-                                          width: 50.0,
-                                          height: 50.0,
-                                          child: CircularProgressIndicator(
-                                            valueColor:
-                                                AlwaysStoppedAnimation<Color>(
-                                              FlutterFlowTheme.of(context)
-                                                  .primary,
+                                                    .primary,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      );
-                                    }
-                                    List<NotificacionesRow>
-                                        listViewNotificacionesRowList =
-                                        snapshot.data!;
+                                        );
+                                      }
+                                      List<NotificacionesRow>
+                                          listViewNotificacionesRowList =
+                                          snapshot.data!;
 
-                                    return ListView.builder(
-                                      padding: EdgeInsets.zero,
-                                      shrinkWrap: true,
-                                      scrollDirection: Axis.vertical,
-                                      itemCount:
-                                          listViewNotificacionesRowList.length,
-                                      itemBuilder: (context, listViewIndex) {
-                                        final listViewNotificacionesRow =
-                                            listViewNotificacionesRowList[
-                                                listViewIndex];
-                                        return Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  12.0, 12.0, 12.0, 12.0),
-                                          child: Container(
-                                            width: double.infinity,
-                                            height: 90.0,
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
-                                              borderRadius: BorderRadius.only(
-                                                topLeft: Radius.circular(12.0),
-                                                topRight: Radius.circular(12.0),
-                                                bottomLeft:
-                                                    Radius.circular(12.0),
-                                                bottomRight:
-                                                    Radius.circular(12.0),
-                                              ),
-                                              border: Border.all(
+                                      if (listViewNotificacionesRowList
+                                          .isEmpty) {
+                                        return Center(
+                                          child: EstadoVacioWidget(
+                                            titulo: 'No tienes notificaciones',
+                                            descripcion:
+                                                'Cuando tengas novedades sobre tus pedidos, aparecerán aquí.',
+                                            icono: Icon(
+                                              Icons.notifications_none,
+                                              color: Color(0xFFBDBDBD),
+                                              size: 70.0,
+                                            ),
+                                          ),
+                                        );
+                                      }
+
+                                      return ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        scrollDirection: Axis.vertical,
+                                        itemCount: listViewNotificacionesRowList
+                                            .length,
+                                        itemBuilder: (context, listViewIndex) {
+                                          final listViewNotificacionesRow =
+                                              listViewNotificacionesRowList[
+                                                  listViewIndex];
+                                          return Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 12.0, 12.0, 12.0),
+                                            child: Container(
+                                              width: double.infinity,
+                                              height: 90.0,
+                                              decoration: BoxDecoration(
                                                 color:
                                                     FlutterFlowTheme.of(context)
-                                                        .secondaryText,
-                                                width: 1.0,
-                                              ),
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  (FFMainAxisAlignment.start)
-                                                      .flutterValue,
-                                              crossAxisAlignment:
-                                                  (FFCrossAxisAlignment.center)
-                                                      .flutterValue,
-                                              textBaseline:
-                                                  TextBaseline.alphabetic,
-                                              children: [
-                                                Icon(
-                                                  Icons.notifications_active,
-                                                  color: Color(0xFF921717),
-                                                  size: 28.0,
+                                                        .secondaryBackground,
+                                                borderRadius: BorderRadius.only(
+                                                  topLeft:
+                                                      Radius.circular(12.0),
+                                                  topRight:
+                                                      Radius.circular(12.0),
+                                                  bottomLeft:
+                                                      Radius.circular(12.0),
+                                                  bottomRight:
+                                                      Radius.circular(12.0),
                                                 ),
-                                                Flexible(
-                                                  child: Column(
-                                                    mainAxisSize:
-                                                        MainAxisSize.max,
-                                                    mainAxisAlignment:
-                                                        (FFMainAxisAlignment
-                                                                .center)
-                                                            .flutterValue,
-                                                    crossAxisAlignment:
-                                                        (FFCrossAxisAlignment
-                                                                .start)
-                                                            .flutterValue,
-                                                    textBaseline:
-                                                        TextBaseline.alphabetic,
-                                                    children: [
-                                                      Text(
-                                                        valueOrDefault<String>(
-                                                          listViewNotificacionesRow
-                                                              .titulo,
-                                                          'Notificación',
-                                                        ),
-                                                        style: FlutterFlowTheme
-                                                                .of(context)
-                                                            .bodyMedium
-                                                            .override(
-                                                              font: GoogleFonts
-                                                                  .lora(
+                                                border: Border.all(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .secondaryText,
+                                                  width: 1.0,
+                                                ),
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.max,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.start)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.notifications_active,
+                                                    color: Color(0xFF921717),
+                                                    size: 28.0,
+                                                  ),
+                                                  Flexible(
+                                                    child: Column(
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      mainAxisAlignment:
+                                                          (FFMainAxisAlignment
+                                                                  .center)
+                                                              .flutterValue,
+                                                      crossAxisAlignment:
+                                                          (FFCrossAxisAlignment
+                                                                  .start)
+                                                              .flutterValue,
+                                                      textBaseline: TextBaseline
+                                                          .alphabetic,
+                                                      children: [
+                                                        Text(
+                                                          valueOrDefault<
+                                                              String>(
+                                                            listViewNotificacionesRow
+                                                                .titulo,
+                                                            'Notificación',
+                                                          ),
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .lora(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                fontSize: 16.0,
+                                                                letterSpacing:
+                                                                    0.0,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .bold,
@@ -1291,50 +1266,22 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
-                                                              fontSize: 16.0,
-                                                              letterSpacing:
-                                                                  0.0,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                      ),
-                                                      Text(
-                                                        valueOrDefault<String>(
-                                                          listViewNotificacionesRow
-                                                              .mensaje,
-                                                          'Sin información',
                                                         ),
-                                                        maxLines: 2,
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .secondaryText,
-                                                                  fontSize:
-                                                                      13.0,
-                                                                  letterSpacing:
-                                                                      0.0,
+                                                        Text(
+                                                          valueOrDefault<
+                                                              String>(
+                                                            listViewNotificacionesRow
+                                                                .mensaje,
+                                                            'Sin información',
+                                                          ),
+                                                          maxLines: 2,
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
@@ -1344,22 +1291,38 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                                 ),
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                      ),
-                                                    ],
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .secondaryText,
+                                                                fontSize: 13.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
-                                                ),
-                                              ].divide(SizedBox(width: 12.0)),
+                                                ].divide(SizedBox(width: 12.0)),
+                                              ),
                                             ),
-                                          ),
-                                        );
-                                      },
-                                    );
-                                  },
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
                                 ),
-                              ].divide(SizedBox(height: 10.0)),
-                            ),
+                              ),
+                            ].divide(SizedBox(height: 10.0)),
                           ),
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
